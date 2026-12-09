@@ -233,7 +233,27 @@
       color: var(--muted);
       margin-top: 24px;
     }
-  </style>
+    #backToTop {
+      position: fixed;
+      bottom: 24px;
+      right: 20px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+      display: none;
+      z-index: 999;
+    }
+    #backToTop:active {
+      transform: scale(0.95);
+    }
+      </style>
 </head>
 <body>
 
@@ -487,12 +507,21 @@
   資料來源：五福旅遊行程表 (NGO06CX26D15T01)｜實際順序以當地導遊安排為準
 </footer>
 
+<button id="backToTop" onclick="scrollToTop()">TOP</button>
+
 <script>
   function switchTab(tabId, btn) {
     document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
     document.querySelectorAll('.nav-tabs button').forEach(el => el.classList.remove('active'));
     document.getElementById(tabId).classList.add('active');
     btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  const topBtn = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    topBtn.style.display = window.scrollY > 250 ? 'block' : 'none';
+  });
+  function scrollToTop() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 </script>
