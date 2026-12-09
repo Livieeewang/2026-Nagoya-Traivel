@@ -253,6 +253,54 @@
     #backToTop:active {
       transform: scale(0.95);
     }
+    .choice-section {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .choice-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid #cbd5e1;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+    .pill-link:hover {
+      border-color: var(--accent);
+      background: var(--tag-bg);
+      color: var(--tag-text);
+    }
+    .pill-time {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
       </style>
 </head>
 <body>
@@ -284,18 +332,42 @@
       <ul class="spots-list">
         <li><strong>中部國際海上空港</strong>：日本三大海上機場之一，可逛空中之城商店街與觀景台。</li>
         <li><strong>名古屋榮町商圈</strong>：三越百貨、LACHIC、Sunshine榮摩天輪及大型地下街自由購物。</li>
+        <li><span class="highlight">行程備註</span>：預估 17:30 可以自由逛街、吃晚餐。</li>
       </ul>
+
+      <!-- 自由逛街選項 -->
+      <div class="choice-section">
+        <div class="choice-title">🛍️ 自由逛街推薦（點擊開啟地圖）</div>
+        <div class="pill-group">
+          <a class="pill-link" target="_blank" href="https://maps.app.goo.gl/76mycSDUNKBYek7y7">📍 唐吉訶德 <span class="pill-time">24hr</span></a>
+          <a class="pill-link" target="_blank" href="https://maps.app.goo.gl/4XbgX5xQEkTFjvHKA">📍 GU <span class="pill-time">~20:00</span></a>
+          <a class="pill-link" target="_blank" href="https://maps.app.goo.gl/AQ9uKM85ivFaov9x7">📍 UNIQLO <span class="pill-time">~20:00</span></a>
+          <a class="pill-link" target="_blank" href="https://maps.app.goo.gl/ymtxdawWuLbp7iyRA">📍 SNOOPY town</a>
+          <a class="pill-link" target="_blank" href="https://maps.app.goo.gl/RwZXNGoKz1o1Cgsq5">📍 Alpen鞋店 <span class="pill-time">~21:00</span></a>
+        </div>
+      </div>
+
+      <!-- 晚餐選項 -->
+      <div class="choice-section">
+        <div class="choice-title">🍜 晚餐自理推薦（點擊開啟地圖）</div>
+        <div class="pill-group">
+          <a class="pill-link" target="_blank" href="https://maps.app.goo.gl/1YKp4jQAnhWyLXFP9">📍 味噌鍋燒烏龍 <span class="pill-time">~20:00</span></a>
+          <a class="pill-link" target="_blank" href="https://maps.app.goo.gl/627L8253nQwfvMqX8">📍 山本屋本店 <span class="pill-time">~22:00</span></a>
+          <a class="pill-link" target="_blank" href="https://maps.app.goo.gl/s7ztAvvvsADejV7w7">📍 矢場丼 <span class="pill-time">~21:00</span></a>
+        </div>
+      </div>
+
       <div class="meal-grid">
         <div><span>早餐</span>敬請自理</div>
         <div><span>午餐</span>機上餐食</div>
-        <div><span>晚餐</span>逛街敬請自理</div>
+        <div><span>晚餐</span>預估 17:30 後逛街自理</div>
       </div>
       <div class="hotel-box">
         <div>
           <div class="hotel-name">🏨 KURETAKE-INN 名古屋久屋大通</div>
           <div>電話：<a href="tel:+81529621311">81-52-9621311</a>｜名古屋市東区泉一丁目12番32号</div>
         </div>
-        <a class="btn-link" target="_blank" href="https://maps.app.goo.gl/M9ZZoXMYyhsxxTU49">開啟地圖</a>
+        <a class="btn-link" target="_blank" href="https://www.google.com/maps/search/?api=1&query=KURETAKE-INN+名古屋久屋大通">開啟地圖</a>
       </div>
     </div>
 
