@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 精選北陸冬雪6日｜隨身行程手冊</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --accent: #3b82f6;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --tag-bg: #e0f2fe;
+      --tag-text: #0369a1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 40px;
+    }
+    header {
+      background: linear-gradient(135deg, #0f2942 0%, #1e40af 100%);
+      color: #fff;
+      padding: 28px 20px 24px;
+      text-align: center;
+    }
+    header .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+    header h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    header p {
+      font-size: 0.95rem;
+      opacity: 0.9;
+    }
+    .nav-tabs {
+      display: flex;
+      justify-content: center;
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .nav-tabs button {
+      flex: 1;
+      max-width: 180px;
+      padding: 14px 8px;
+      border: none;
+      background: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s;
+    }
+    .nav-tabs button.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .container {
+      max-width: 760px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+    }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      border: 1px solid var(--border);
+    }
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 540px) {
+      .info-grid { grid-template-columns: 1fr; }
+    }
+    .info-item {
+      background: #f8fafc;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .info-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .info-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+    .info-value a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .flight-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8fafc;
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      border-left: 4px solid var(--accent);
+    }
+    .flight-box:last-child { margin-bottom: 0; }
+    .flight-route {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .flight-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .day-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .day-badge {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .day-date {
+      font-weight: 600;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .route-flow {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 12px;
+    }
+    .spots-list {
+      margin: 0 0 14px 18px;
+      font-size: 0.92rem;
+      color: #334155;
+    }
+    .spots-list li { margin-bottom: 4px; }
+    .meal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      margin-bottom: 12px;
+    }
+    .meal-grid span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.75rem;
+    }
+    .hotel-box {
+      background: #eff6ff;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .hotel-name {
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+    .btn-link {
+      display: inline-block;
+      background: #fff;
+      color: var(--accent);
+      border: 1px solid #bfdbfe;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .notice-list {
+      margin-left: 18px;
+      font-size: 0.92rem;
+    }
+    .notice-list li { margin-bottom: 8px; }
+    .highlight {
+      color: #b91c1c;
+      font-weight: 600;
+    }
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="badge">五福旅遊｜團號 NGO06CX26D15T01</div>
+  <h1>精選北陸～童話合掌村・新穗高纜車・庄川遊覽船6日</h1>
+  <p>2026/12/15 (二) － 2026/12/20 (日)</p>
+</header>
+
+<nav class="nav-tabs">
+  <button class="active" onclick="switchTab('itinerary', this)">每日行程</button>
+  <button onclick="switchTab('info', this)">航班與聯絡</button>
+  <button onclick="switchTab('tips', this)">行前須知</button>
+</nav>
+
+<div class="container">
+
+  <!-- TAB 1: 每日行程 -->
+  <div id="itinerary" class="tab-content active">
+    
+    <!-- DAY 1 -->
+    <div class="card">
+      <div class="day-header">
+        <span class="day-badge">DAY 1</span>
+        <span class="day-date">2026/12/15 (二)</span>
+      </div>
+      <div class="route-flow">桃園機場 ✈ 名古屋中部國際機場 → 名古屋驛前廣場或榮地下街自由逛街</div>
+      <ul class="spots-list">
+        <li><strong>中部國際海上空港</strong>：日本三大海上機場之一，可逛空中之城商店街與觀景台。</li>
+        <li><strong>名古屋榮町商圈</strong>：三越百貨、LACHIC、Sunshine榮摩天輪及大型地下街自由購物。</li>
+      </ul>
+      <div class="meal-grid">
+        <div><span>早餐</span>敬請自理</div>
+        <div><span>午餐</span>機上餐食</div>
+        <div><span>晚餐</span>逛街敬請自理</div>
+      </div>
+      <div class="hotel-box">
+        <div>
+          <div class="hotel-name">🏨 KURETAKE-INN 名古屋久屋大通</div>
+          <div>電話：<a href="tel:+81529621311">81-52-9621311</a>｜名古屋市東区泉一丁目12番32号</div>
+        </div>
+        <a class="btn-link" target="_blank" href="https://www.google.com/maps/search/?api=1&query=KURETAKE-INN+名古屋久屋大通">開啟地圖</a>
+      </div>
+    </div>
+
+    <!-- DAY 2 -->
+    <div class="card">
+      <div class="day-header">
+        <span class="day-badge">DAY 2</span>
+        <span class="day-date">2026/12/16 (三)</span>
+      </div>
+      <div class="route-flow">惠那峽展望台 → 馬籠宿 → 大王山葵農場 → 長野溫泉鄉</div>
+      <ul class="spots-list">
+        <li><strong>惠那峽展望台</strong>：欣賞大自然侵蝕形成的奇岩斷崖與溪谷景緻。</li>
+        <li><strong>馬籠宿</strong>：中山道第47號驛站，漫步江戶時代石板古道，品嚐道地蕎麥麵。</li>
+        <li><strong>大王山葵農場</strong>：日本最大山葵種植基地，必看黑澤明電影拍攝地「三連座木製水車」與品嚐山葵霜淇淋。</li>
+      </ul>
+      <div class="meal-grid">
+        <div><span>早餐</span>飯店內用早餐</div>
+        <div><span>午餐</span>特選木曾路日式料理</div>
+        <div><span>晚餐</span>飯店內和洋百匯自助餐</div>
+      </div>
+      <div class="hotel-box">
+        <div>
+          <div class="hotel-name">🏨 安曇野高原 RESORT (舊安曇野Ambient)</div>
+          <div>電話：<a href="tel:+81263835550">81-0263-835550</a></div>
+        </div>
+        <a class="btn-link" target="_blank" href="https://www.google.com/maps/search/?api=1&query=安曇野高原RESORT">開啟地圖</a>
+      </div>
+    </div>
+
+    <!-- DAY 3 -->
+    <div class="card">
+      <div class="day-header">
+        <span class="day-badge">DAY 3</span>
+        <span class="day-date">2026/12/17 (四)</span>
+      </div>
+      <div class="route-flow">新穗高雙層纜車 → 奧飛驒熊牧場 → 高山上三之町古街</div>
+      <ul class="spots-list">
+        <li><strong>新穗高纜車</strong>：搭乘日本唯一雙層纜車直上西穗高口站，眺望北阿爾卑斯壯麗雪景。（若因天候停駛退費 ¥2,000）</li>
+        <li><strong>奧飛驒熊牧場</strong>：近距離觀察與體驗餵食約百頭棕熊與黑熊。（若休館退費 ¥500）</li>
+        <li><strong>高山上三之町古街</strong>：米其林三星景點，被譽為「飛驒小京都」，必吃飛驒牛握壽司、烤肉串與五平餅。</li>
+      </ul>
+      <div class="meal-grid">
+        <div><span>早餐</span>飯店內用早餐</div>
+        <div><span>午餐</span>平湯特選日式料理</div>
+        <div><span>晚餐</span>飯店內日式溫泉料理</div>
+      </div>
+      <div class="hotel-box">
+        <div>
+          <div class="hotel-name">🏨 高山溫泉 HIDA PLAZA</div>
+          <div>電話：<a href="tel:+81577334600">81-0577-33-4600</a>｜岐阜県高山市花岡町2丁目60番地</div>
+        </div>
+        <a class="btn-link" target="_blank" href="https://www.google.com/maps/search/?api=1&query=高山溫泉+HIDA+PLAZA">開啟地圖</a>
+      </div>
+    </div>
+
+    <!-- DAY 4 -->
+    <div class="card">
+      <div class="day-header">
+        <span class="day-badge">DAY 4</span>
+        <span class="day-date">2026/12/18 (五)</span>
+      </div>
+      <div class="route-flow">白川鄉合掌村 → 金澤兼六園 → 東茶屋街 → 香林坊自由散策</div>
+      <ul class="spots-list">
+        <li><strong>白川鄉合掌村</strong>：世界文化遺產，冬季白雪覆蓋合掌造屋頂如童話薑餅屋。</li>
+        <li><strong>金澤兼六園</strong>：日本三大名園之一，欣賞冬季銀白雪景與迴遊式庭園之美。</li>
+        <li><strong>東茶屋街＆香林坊</strong>：漫步江戶風情茶屋老街，並於北陸最大商圈香林坊自由逛街。</li>
+      </ul>
+      <div class="meal-grid">
+        <div><span>早餐</span>飯店內用早餐</div>
+        <div><span>午餐</span>白川飛驒牛朴葉味噌燒</div>
+        <div><span>晚餐</span>日式涮涮鍋吃到飽</div>
+      </div>
+      <div class="hotel-box">
+        <div>
+          <div class="hotel-name">🏨 富山 EXCEL 東急</div>
+          <div>電話：<a href="tel:+81764410109">81-76-441-0109</a>｜富山県富山市新富町1-2-3</div>
+        </div>
+        <a class="btn-link" target="_blank" href="https://www.google.com/maps/search/?api=1&query=富山EXCEL東急">開啟地圖</a>
+      </div>
+    </div>
+
+    <!-- DAY 5 -->
+    <div class="card">
+      <div class="day-header">
+        <span class="day-badge">DAY 5</span>
+        <span class="day-date">2026/12/19 (六)</span>
+      </div>
+      <div class="route-flow">庄川峽遊船 → 熱田神宮 → 日本精品免稅店 → 名古屋市區</div>
+      <ul class="spots-list">
+        <li><strong>雪見庄川峽遊船</strong>：乘船穿梭於雪白峽谷與碧綠溪水之間，宛如水墨秘境。</li>
+        <li><strong>熱田神宮</strong>：日本三大神宮之一，供奉三大神器「草薙神劍」，感受千年神道氛圍。</li>
+        <li><strong>免稅店採購</strong>：選購日本製美妝保養、保健食品及伴手禮。</li>
+      </ul>
+      <div class="meal-grid">
+        <div><span>早餐</span>飯店內用早餐</div>
+        <div><span>午餐</span>日式風味料理</div>
+        <div><span>晚餐</span>方便遊玩敬請自理</div>
+      </div>
+      <div class="hotel-box">
+        <div>
+          <div class="hotel-name">🏨 ROUTEINN 愛知東鄉</div>
+          <div>電話：<a href="tel:+815054827160">81-050-5482-7160</a>｜愛知郡東郷町東郷中央土地区画整理事業36街区</div>
+        </div>
+        <a class="btn-link" target="_blank" href="https://www.google.com/maps/search/?api=1&query=ROUTEINN愛知東鄉">開啟地圖</a>
+      </div>
+    </div>
+
+    <!-- DAY 6 -->
+    <div class="card">
+      <div class="day-header">
+        <span class="day-badge">DAY 6</span>
+        <span class="day-date">2026/12/20 (日)</span>
+      </div>
+      <div class="route-flow">全天自由活動（建議市區逛街）→ 名古屋中部國際機場 ✈ 桃園機場</div>
+      <ul class="spots-list">
+        <li><strong>自由活動</strong>：把握最後時光於市區或中部國際機場逛街採購伴手禮（請準時於指定時間集合前往機場）。</li>
+      </ul>
+      <div class="meal-grid">
+        <div><span>早餐</span>飯店內用早餐</div>
+        <div><span>午餐</span>逛街敬請自理</div>
+        <div><span>晚餐</span>機上餐食</div>
+      </div>
+      <div class="hotel-box">
+        <div class="hotel-name">🏠 溫暖的家（預計 19:10 抵達桃園機場）</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- TAB 2: 航班與聯絡 -->
+  <div id="info" class="tab-content">
+    <div class="card">
+      <div class="card-title">🚩 集合資訊與緊急聯絡</div>
+      <div class="info-grid">
+        <div class="info-item">
+          <div class="info-label">集合時間（台灣時間）</div>
+          <div class="info-value highlight">2026/12/15 (二) 09:30</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">集合地點</div>
+          <div class="info-value">桃園機場第一航廈【國泰航空】3號團體櫃台</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">送機人員</div>
+          <div class="info-value">小蕭（一航）：<a href="tel:0928251747">0928-251-747</a></div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">隨團領隊：林宗呈</div>
+          <div class="info-value">
+            台灣：<a href="tel:0928976360">0928-976-360</a><br>
+            日本：<a href="tel:+815068666619">81-050-68666619</a>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">海外緊急救援專線</div>
+          <div class="info-value"><a href="tel:+886225636292">(886)-2-2563-6292</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">✈️ 航班時刻表（當地時間）</div>
+      <div class="flight-box">
+        <div>
+          <div class="flight-route">去程｜桃園 (TPE) → 名古屋 (NGO)</div>
+          <div class="flight-meta">2026/12/15 (二)｜國泰航空 CX530</div>
+        </div>
+        <div style="text-align:right; font-weight:700; color:var(--primary);">
+          12:00 起飛<br>15:35 抵達
+        </div>
+      </div>
+      <div class="flight-box">
+        <div>
+          <div class="flight-route">回程｜名古屋 (NGO) → 桃園 (TPE)</div>
+          <div class="flight-meta">2026/12/20 (日)｜國泰航空 CX531</div>
+        </div>
+        <div style="text-align:right; font-weight:700; color:var(--primary);">
+          16:40 起飛<br>19:10 抵達
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: 行前須知 -->
+  <div id="tips" class="tab-content">
+    <div class="card">
+      <div class="card-title">🛂 證件與費用提醒</div>
+      <ul class="notice-list">
+        <li><span class="highlight">護照效期</span>：請務必確認護照效期在 <strong>2027/06/15</strong> 之後；役男須先辦妥役男出境核准。</li>
+        <li><span class="highlight">服務小費</span>：導遊、領隊及司機服務費每人每日 <strong>台幣 300 元</strong>（6天共 NT$1,800，嬰兒除外）。</li>
+        <li><strong>時差與電壓</strong>：日本比台灣快 1 小時；電壓為 100V 雙孔扁插（與台灣相同）。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🧳 行李與冬季穿搭建議</div>
+      <ul class="notice-list">
+        <li><span class="highlight">飛安規定</span>：<strong>行動電源與備用鋰電池</strong>（100Wh以下）僅能放置於<strong>手提行李</strong>隨身攜帶，嚴禁托運；打火機、剪刀等銳利物品請依規定處理，隨身液體單瓶不超過 100ml。</li>
+        <li><strong>冬季防寒裝備</strong>：12 月北陸山區寒冷且積雪（合掌村、新穗高），請備妥<strong>防風禦寒外套、毛帽、圍巾、手套、防滑保暖鞋、毛襪及保濕面霜／暖暖包</strong>。</li>
+        <li><strong>個人用品</strong>：請自備個人牙刷、牙膏、常備藥品與折疊傘。</li>
+        <li><strong>住宿安全</strong>：日本飯店房內嚴禁吸菸；電熱水壺僅供煮水，不可放入泡麵、茶葉等烹煮。</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  資料來源：五福旅遊行程表 (NGO06CX26D15T01)｜實際順序以當地導遊安排為準
+</footer>
+
+<script>
+  function switchTab(tabId, btn) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.nav-tabs button').forEach(el => el.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
